@@ -2,7 +2,11 @@ shelter系统使用docker相关技术进行组织，因此要求使用环境支�
 
 ## 使用说明
 
-shelter源码根目录下存放一个 docker-compose.yml 用来构建演示系统，用户在源码根目录下执行`docker-compose up -d`即可。
+shelter源码根目录下存放一个 docker-compose.yml 用来构建演示系统，用户在源码根目录下执行如下命令即可
+
+```
+docker-compose up -d
+```
 
 > ### 补充说明
 > 这里的 docker-compose.yml 文件主要用于演示，与正式环境相比，主要有两方面需要用户进行定制：
