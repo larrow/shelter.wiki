@@ -17,5 +17,6 @@ docker-compose up -d
 
 * 分支管理按照git flow规范（如有不同之处，在这里补充说明）
 * 除非一定要在运行时进行的设定，否则不应将环境变量留给 docker-compose.yml ，可以根据习惯使用硬编码或者放入 Dockerfile
+* 经过 Dockerfile 描述后交付的镜像就是不可变交付物，不区分所谓的“开发”、“测试”、“线上”等等的“环境”
 * docker-compose.yml 使用的环境变量均可以根据实际需要进行改变，这种改变不应导致系统表现出不同的质量和性能
 * 源码根目录下的 integration_test 用于进行验收测试，此时的测试是针对所有shelter和相关应用集成后的系统，对于feature合入，这个测试的通过是前置条件
