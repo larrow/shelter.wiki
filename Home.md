@@ -1,17 +1,31 @@
-shelter系统使用docker相关技术进行组织，因此要求使用环境支持docker/compose
 
 ## 使用说明
 
-shelter源码根目录下存放一个 docker-compose.yml 用来构建演示系统，用户在源码根目录下执行如下命令即可
+shelter系统使用docker相关技术进行组织，因此要求使用环境支持docker/compose 。在源码根目录下有一个 docker-compose.yml ，这是用来构建演示系统的。
 
+### 构建演示系统步骤
+
+#### insecure registry
+> 使用 http 协议提供服务，不需要证书。
+
+* 设定服务地址（通常是运行容器所在宿主机地址，需要可以被其他用户访问），在源码目录下执行：
+```
+./prepare.sh <your_host_ip>
+```
+
+* 构建并启动各个服务，在源码根目录下执行：
 ```
 docker-compose up -d
 ```
 
-> ### 补充说明
-> 这里的 docker-compose.yml 文件主要用于演示，与正式环境相比，主要有两方面需要用户进行定制：
-> * registry的部署优化：用户可以根据需要选择registry的存储方案，不应局限于缺省配置方式
-> * 数据库持久化信息外置：shelter使用 postgre 和 redis，建议这里直接使用外部数据源以保存系统状态
+#### normal registry （待补充）
+> 使用 https 提供服务，需要使用证书，正式使用时推荐使用这种方式
+
+### 补充说明
+这里的 docker-compose.yml 文件主要用于演示，与正式环境相比，主要有两方面需要用户进行定制：
+
+* registry的部署优化：用户可以根据需要选择registry的存储方案，不应局限于缺省配置方式
+* 数据库持久化信息外置：shelter使用 postgre 和 redis，建议这里直接使用外部数据源以保存系统状态
 
 ## 开发要求
 
