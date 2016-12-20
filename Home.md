@@ -1,9 +1,8 @@
-
 ## 使用说明
 
-shelter系统使用docker相关技术进行组织，因此要求使用环境支持docker/compose 。在源码根目录下有一个 docker-compose.yml ，这是用来构建演示系统的。
+shelter系统使用docker相关技术进行组织，因此要求使用环境支持docker/compose 。在源码根目录下有一个 docker-compose.yml ，可以用来构建完整的系统。
 
-### 构建演示系统步骤
+### 构建步骤
 
 #### insecure registry
 > 使用 http 协议提供服务，不需要证书。
