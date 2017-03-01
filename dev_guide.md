@@ -11,11 +11,11 @@
 
 实际上，由于 Shelter 的开发可以完全在容器中进行，所以开发环境不需要特别设定，只要本机的 docker compose 正常工作即可。
 
-> 如果要启动 shelter 系统，那么你还要确保 docker 宿主机的80端口没有被占用，否则查看这里——[更改proxy的缺省端口-TODO](change_proxy.md)
+> 如果要启动 shelter 系统，那么你还要确保 docker 宿主机的80端口没有被占用，否则查看这里——[[更改proxy的缺省端口-TODO|change_proxy]]
 
 ## 研发步骤
 
-> **说明**: 本节所有涉及 docker-compose 的命令都在 [docker-compose 相关命令](fig_commands.md)中有详细解释
+> **说明**: 本节所有涉及 docker-compose 的命令都在[[docker-compose 相关命令|fig_commands]]中有详细解释
 
 ### 基本步骤
 
@@ -40,7 +40,7 @@ $ docker-compose build
 $ docker-compose up -d
 ```
 
-* 手工验证：访问 `http://<your_docker_host_ip>` ，详细说明参见[这里](test_on_local.md)
+* 手工验证：访问 `http://<your_docker_host_ip>` ，详细说明参见[[这里|test_on_local.md]]
 * 如果有错误，重复上述步骤 :-P
 * 验证完毕后，提交代码并推送至 github
 * github自动触发 travis CI ，如果执行无误可以提交 PR
