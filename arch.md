@@ -1,10 +1,14 @@
 # 系统架构
 
-![架构图](https://www.processon.com/embed/58411035e4b08e31359bf4b8)
+### 架构图
+
+![架构图](https://www.processon.com/chart_image/58b6ce1ae4b0f4e77b266745.png)
 
 如图，Shelter启动时包括若干容器，其中的notification在实践中是web的一部分。
 
-源码下的 docker-compose.yml 文件描述了各服务及其依赖关系。
+### 容器依赖
+
+源码根目录下的 docker-compose.yml 文件描述了各容器及其依赖关系。
 
 ```
 services:
