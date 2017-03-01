@@ -40,7 +40,7 @@ $ docker-compose build
 $ docker-compose up -d
 ```
 
-* 手工验证：访问 `http://<your_docker_host_ip>` ，详细说明参见[[这里|test_on_local.md]]
+* 手工验证：访问 `http://<your_docker_host_ip>` ，详细说明参见[[这里|test_on_local]]
 * 如果有错误，重复上述步骤 :-P
 * 验证完毕后，提交代码并推送至 github
 * github自动触发 travis CI ，如果执行无误可以提交 PR
