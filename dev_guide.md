@@ -68,38 +68,12 @@ $ docker-compose up -d
 > alias fig='docker-compose -f docker-compose-development.yml'
 > ```
 
-和标准`docker-compose.yml`相比，这个`-development`文件主要有以下变化：
+用这种方式启动shelter以后，开发者就可以一遍修改代码，一遍看运行效果了
 
-* 添加 volume 映射，使用当前目录的新代码（而不是镜像中的代码）启动Rails应用。
-* 设定环境变量 RAILS_ENV 的值为 development （否则缺省为 production），激活 Rails 的开发模式
-* 开启 tty 和 stdin ，便于通过 docker attach 进入 pry 的断点
-
-
-## 补充说明
-
-> #### 容器和依赖
-> Shelter启动时包括若干容器，源码下的 docker-compose.yml 文件描述了各服务及其依赖关系。
+> **两个docker-compose文件有什么不同**
+> 和标准`docker-compose.yml`相比，这个`-development`文件主要有以下变化：
 > 
-> ```
-services:
-  registry:
-  db:
-  redis:
-  web:
-    depends_on:
-      - db
-      - registry
-      - redis
-  worker:
-    depends_on:
-      - web
-      - registry
-      - redis
-  proxy:
-    depends_on:
-      - registry
-      - web
-
-> ```
-> **单纯在本地准备这些依赖是繁琐而易错的，开发者应该基于 docker compose 进行统一管理**
+> * 添加 volume 映射，使用当前目录的新代码（而不是镜像中的代码）启动Rails应用。
+> * 设定环境变量 RAILS_ENV 的值为 development （否则缺省为 production），激活 Rails 的开发模式
+> * 开启 tty 和 stdin ，便于通过 docker attach 进入 pry 的断点
 
